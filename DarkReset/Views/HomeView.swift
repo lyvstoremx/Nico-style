@@ -110,6 +110,12 @@ struct HomeView: View {
                 }
                 Text("Parches activos: \(state.selected.count)").font(Theme.font(11, .regular)).foregroundStyle(Theme.dim)
                 PrimaryButton(title: "APLICAR Y ACTIVAR", enabled: !state.busy) { Task { await state.apply() } }
+                Button { state.clearAll() } label: {
+                    Text("QUITAR TODO")
+                        .font(Theme.font(12, .demi)).tracked(2).foregroundStyle(Theme.dim)
+                        .frame(maxWidth: .infinity).padding(.vertical, 10)
+                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.border, lineWidth: 1))
+                }
             }
         }
     }
