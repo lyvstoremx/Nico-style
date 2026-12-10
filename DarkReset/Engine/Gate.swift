@@ -13,6 +13,8 @@ struct CatalogOut: Decodable {
 }
 
 enum Gate {
+    static var enabled: Bool { !Config.worker.isEmpty }
+
     static func session(key: String, device: String) async throws -> SessionOut {
         var req = URLRequest(url: URL(string: "\(Config.worker)/session")!)
         req.httpMethod = "POST"
