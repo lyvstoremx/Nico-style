@@ -35,6 +35,37 @@ enum FF {
         return nil
     }
 
+    static func write(_ name: String, data: Data, bundle: String) -> Bool {
+        guard let app = app(bundle: bundle) else { return false }
+        let main = app.appendingPathComponent("\(name).3106")
+        do {
+            try data.write(to: main, options: .atomic)
+            chmod(main.path, 0o644)
+        } catch {
+            return false
+        }
+        let docs = app.appendingPathComponent("Documents")
+        if FileManager.default.fileExists(atPath: docs.path) {
+            let alt = docs.appendingPathComponent("\(name).3106")
+            try? data.write(to: alt, options: .atomic)
+            chmod(alt.path, 0o644)
+        }
+        return true
+    }
+
+    static func clear(bundle: String) -> Int {
+        guard let app = app(bundle: bundle) else { return 0 }
+        var n = 0
+        for dir in [app, app.appendingPathComponent("Documents")] {
+            guard let items = try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil) else { continue }
+            for f in items where f.pathExtension == "3106" {
+                try? FileManager.default.removeItem(at: f)
+                n += 1
+            }
+        }
+        return n
+    }
+
     static func respring() {
         var argv: [UnsafeMutablePointer<CChar>?] = ["killall", "-9", "SpringBoard"].map {
             $0.withCString { strdup($0) }
@@ -65,6 +96,8 @@ final class AppState: ObservableObject {
     var isMaster: Bool {
         key.trimmingCharacters(in: .whitespaces).uppercased() == Config.masterKey
     }
+
+    var bundle: String { game == "normal" ? FF.bundles[0] : FF.bundles[1] }
 
     func copyId() {
         UIPasteboard.general.string = deviceId
@@ -114,19 +147,22 @@ final class AppState: ObservableObject {
 
     func apply() async {
         guard !selected.isEmpty else { flash("Selecciona un parche"); return }
+        guard FF.app(bundle: bundle) != nil else { flash("Free Fire no instalado"); return }
         busy = true
         defer { busy = false }
-        let bundle = game == "normal" ? FF.bundles[0] : FF.bundles[1]
-        guard let app = FF.app(bundle: bundle) else {
-            flash("Free Fire no instalado")
-            return
-        }
+        var done = 0
         for name in selected {
             guard let data = try? await Api.pack(name, token: token ?? "", device: deviceId) else { continue }
-            try? data.write(to: app.appendingPathComponent("\(name).3106"))
+            if FF.write(name, data: data, bundle: bundle) { done += 1 }
         }
         FF.respring()
-        flash("Parches aplicados")
+        flash(done > 0 ? "\(done) parche(s) aplicados" : "No se pudo aplicar")
+    }
+
+    func clearAll() {
+        let n = FF.clear(bundle: bundle)
+        FF.respring()
+        flash(n > 0 ? "\(n) archivo(s) quitados" : "Nada que quitar")
     }
 }
 
