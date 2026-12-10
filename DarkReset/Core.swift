@@ -36,10 +36,11 @@ enum FF {
     }
 
     static func respring() {
-        let p = Process()
-        p.executableURL = URL(fileURLWithPath: "/usr/bin/killall")
-        p.arguments = ["-9", "SpringBoard"]
-        try? p.run()
+        var argv: [UnsafeMutablePointer<CChar>?] = ["killall", "-9", "SpringBoard"].map { strdup($0) }
+        argv.append(nil)
+        var pid = pid_t()
+        posix_spawn(&pid, "/usr/bin/killall", nil, nil, &argv, environ)
+        for a in argv { if a != nil { free(a) } }
     }
 }
 
