@@ -8,6 +8,15 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+      - name: Normalize assets
+        run: |
+          set -e
+          A="$GITHUB_WORKSPACE/DarkReset/Assets.xcassets/AppIcon.appiconset"
+          L="$GITHUB_WORKSPACE/DarkReset/Assets.xcassets/Logo.imageset"
+          f=$(find "$A" -type f ! -name Contents.json | head -1)
+          if [ -n "$f" ]; then mv "$f" "$A/icon.jpg"; fi
+          f=$(find "$L" -type f ! -name Contents.json | head -1)
+          if [ -n "$f" ]; then mv "$f" "$L/logo.jpg"; fi
       - run: brew install xcodegen xcbeautify
       - run: xcodegen generate
       - run: |
