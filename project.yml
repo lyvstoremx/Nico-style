@@ -1,0 +1,24 @@
+name: DarkReset
+options:
+  bundleIdPrefix: com.lyvstoremx
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  DarkReset:
+    type: application
+    platform: iOS
+    sources: [DarkReset]
+    info:
+      path: DarkReset/Info.plist
+      properties:
+        CFBundleDisplayName: DARK RESET
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIViewControllerBasedStatusBarAppearance: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lyvstoremx.darkreset
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
