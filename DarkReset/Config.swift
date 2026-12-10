@@ -1,19 +1,18 @@
 import Foundation
 
 enum Config {
-    // PON AQUÍ TU WORKER
-    static let worker = "https://TU-WORKER.workers.dev"
+    // Vacío = modo visual: sin worker, sin descargas, cualquier key entra
+    static let worker = ""
 
-    // Secreto compartido entre app y worker
-    static let appSecret = "DARKRESET-APP-01"
+    // Se llena cuando conecten su worker
+    static let appSecret = ""
 
-    // Súbela en cada release
     static let version = "1"
 
     // Key máster local
     static let masterKey = "DARKRESET10"
 
-    // Déjalos vacíos y se ocultan los botones
+    // Vacíos: los botones de contacto se ocultan
     static let contact = ""
     static let discord = ""
 }
