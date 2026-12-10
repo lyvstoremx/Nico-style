@@ -109,7 +109,7 @@ struct HomeView: View {
                     Badge(text: "PRO", color: Theme.cyan)
                 }
                 Text("Parches activos: \(state.selected.count)").font(Theme.font(11, .regular)).foregroundStyle(Theme.dim)
-                PrimaryButton(title: "APLICAR Y ACTIVAR", enabled: !state.busy) { Task { await state.apply() } }
+                PrimaryButton(title: "APLICAR Y ACTIVAR", enabled: !state.busy) { Task { await state.syncAndApply() } }
                 Button { state.clearAll() } label: {
                     Text("QUITAR TODO")
                         .font(Theme.font(12, .demi)).tracked(2).foregroundStyle(Theme.dim)
