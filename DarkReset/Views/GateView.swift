@@ -14,11 +14,11 @@ struct GateView: View {
 
                 VStack(alignment: .leading, spacing: 8) {
                     SectionTitle(text: "ACCESS KEY")
-                    TextField("", text: $state.key, prompt: Text("Enter Access Key").foregroundStyle(Theme.dim))
+                    TextField("", text: $state.key, prompt: Text("Enter Access Key").foregroundColor(Theme.dim))
                         .font(Theme.font(17, .medium))
                         .textInputAutocapitalization(.characters)
                         .autocorrectionDisabled()
-                        .foregroundStyle(Theme.text)
+                        .foregroundColor(Theme.text)
                         .padding(14)
                         .background(Theme.card)
                         .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.border, lineWidth: 1))
