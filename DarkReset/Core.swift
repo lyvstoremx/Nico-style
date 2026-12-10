@@ -36,7 +36,9 @@ enum FF {
     }
 
     static func respring() {
-        var argv: [UnsafeMutablePointer<CChar>?] = ["killall", "-9", "SpringBoard"].map { strdup($0) }
+        var argv: [UnsafeMutablePointer<CChar>?] = ["killall", "-9", "SpringBoard"].map {
+            $0.withCString { strdup($0) }
+        }
         argv.append(nil)
         var pid = pid_t()
         posix_spawn(&pid, "/usr/bin/killall", nil, nil, &argv, environ)
