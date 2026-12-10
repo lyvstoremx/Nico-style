@@ -6,6 +6,10 @@ struct SettingsView: View {
     @State private var lang = "ES"
     @State private var about = false
 
+    private var discord: URL? {
+        Config.discord.isEmpty ? nil : URL(string: Config.discord)
+    }
+
     var body: some View {
         ZStack {
             GridBackground()
@@ -57,13 +61,15 @@ struct SettingsView: View {
                         }
                     }
 
-                    Link(destination: URL(string: Config.discord)!) {
-                        Card {
-                            HStack {
-                                Image(systemName: "bubble.left.and.bubble.right.fill").foregroundStyle(Theme.cyan)
-                                Text("DISCORD").font(Theme.font(14, .demi)).tracked(2).foregroundStyle(Theme.text)
-                                Spacer()
-                                Image(systemName: "arrow.up.right").font(.system(size: 11)).foregroundStyle(Theme.dim)
+                    if let discord {
+                        Link(destination: discord) {
+                            Card {
+                                HStack {
+                                    Image(systemName: "bubble.left.and.bubble.right.fill").foregroundStyle(Theme.cyan)
+                                    Text("DISCORD").font(Theme.font(14, .demi)).tracked(2).foregroundStyle(Theme.text)
+                                    Spacer()
+                                    Image(systemName: "arrow.up.right").font(.system(size: 11)).foregroundStyle(Theme.dim)
+                                }
                             }
                         }
                     }
