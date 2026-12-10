@@ -64,6 +64,13 @@ final class AppState: ObservableObject {
             return
         }
 
+        guard Gate.enabled else {
+            unlocked = true
+            plan = "demo"
+            license = "DEMO"
+            return
+        }
+
         do {
             let out = try await Gate.session(key: clean, device: deviceId)
             guard out.ok else { error = Gate.reason(out.reason); return }
@@ -78,7 +85,7 @@ final class AppState: ObservableObject {
     }
 
     func loadCatalog() async {
-        guard let token else { return }
+        guard Gate.enabled, let token else { return }
         if let list = try? await Gate.catalog(token: token) {
             catalog = list
             _ = await Packages.sync(list, token: token, device: deviceId)
@@ -92,12 +99,23 @@ final class AppState: ObservableObject {
         defer { busy = false }
 
         let names = Array(selected)
-        let failed = await Packages.sync(names, token: token ?? "", device: deviceId)
-        let done = Patcher.apply(names, bundle: bundle)
 
-        guard done > 0 else { flash("No se pudo aplicar"); return }
-        Patcher.respring()
-        flash(failed > 0 ? "\(done) aplicados · \(failed) sin bajar" : "\(done) parches aplicados")
+        if Gate.enabled, let token {
+            let failed = await Packages.sync(names, token: token, device: deviceId)
+            let done = Patcher.apply(names, bundle: bundle)
+            guard done > 0 else { flash("No se pudo aplicar"); return }
+            Patcher.respring()
+            flash(failed > 0 ? "\(done) aplicados · \(failed) sin bajar" : "\(done) parches aplicados")
+            return
+        }
+
+        let done = Patcher.apply(names, bundle: bundle)
+        if done > 0 {
+            Patcher.respring()
+            flash("\(done) aplicados")
+        } else {
+            flash("Sin .3106 en caché")
+        }
     }
 
     func clearAll() {
