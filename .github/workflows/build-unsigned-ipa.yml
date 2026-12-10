@@ -17,6 +17,7 @@ jobs:
           if [ -n "$f" ]; then mv "$f" "$A/icon.jpg"; fi
           f=$(find "$L" -type f ! -name Contents.json | head -1)
           if [ -n "$f" ]; then mv "$f" "$L/logo.jpg"; fi
+          sips -s format jpeg -z 1024 1024 "$A/icon.jpg" >/dev/null
       - run: brew install xcodegen xcbeautify
       - run: xcodegen generate
       - run: |
