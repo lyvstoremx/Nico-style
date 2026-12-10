@@ -3,6 +3,10 @@ import SwiftUI
 struct GateView: View {
     @EnvironmentObject var state: AppState
 
+    private var contact: URL? {
+        Config.contact.isEmpty ? nil : URL(string: Config.contact)
+    }
+
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
@@ -42,9 +46,16 @@ struct GateView: View {
                 }
                 .padding(.vertical, 18)
 
-                Link(destination: URL(string: Config.contact)!) {
+                if let contact {
+                    Link(destination: contact) {
+                        Text("ADQUIERE TU KEY AQUÍ")
+                            .font(Theme.font(14, .bold)).tracked(2).foregroundStyle(Theme.cyan)
+                            .frame(maxWidth: .infinity).padding(.vertical, 14)
+                            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Theme.border, lineWidth: 1))
+                    }
+                } else {
                     Text("ADQUIERE TU KEY AQUÍ")
-                        .font(Theme.font(14, .bold)).tracked(2).foregroundStyle(Theme.cyan)
+                        .font(Theme.font(14, .bold)).tracked(2).foregroundStyle(Theme.dim)
                         .frame(maxWidth: .infinity).padding(.vertical, 14)
                         .overlay(RoundedRectangle(cornerRadius: 14).stroke(Theme.border, lineWidth: 1))
                 }
