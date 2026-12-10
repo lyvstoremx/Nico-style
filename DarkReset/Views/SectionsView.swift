@@ -1,6 +1,6 @@
 import SwiftUI
 
-private struct Pack: Identifiable {
+struct Pack: Identifiable {
     let id: String
     let label: String
 }
@@ -47,31 +47,20 @@ struct SectionShell: View {
                 VStack(spacing: 12) {
                     HStack {
                         Image(systemName: icon).foregroundStyle(Theme.cyan)
-                        Text(title)
-                            .font(Theme.font(20, .bold))
-                            .tracked(3)
-                            .foregroundStyle(Theme.text)
+                        Text(title).font(Theme.font(20, .bold)).tracked(3).foregroundStyle(Theme.text)
                         Spacer()
-                        Button { dismiss() } label: {
-                            Image(systemName: "xmark").foregroundStyle(Theme.dim)
-                        }
+                        Button { dismiss() } label: { Image(systemName: "xmark").foregroundStyle(Theme.dim) }
                     }
                     .padding(.top, 10)
 
                     ForEach(items) { item in
                         Button {
-                            if state.selected.contains(item.id) {
-                                state.selected.remove(item.id)
-                            } else {
-                                state.selected.insert(item.id)
-                            }
+                            if state.selected.contains(item.id) { state.selected.remove(item.id) }
+                            else { state.selected.insert(item.id) }
                         } label: {
                             Card {
                                 HStack {
-                                    Text(item.label.uppercased())
-                                        .font(Theme.font(15, .demi))
-                                        .tracked(2)
-                                        .foregroundStyle(Theme.text)
+                                    Text(item.label.uppercased()).font(Theme.font(15, .demi)).tracked(2).foregroundStyle(Theme.text)
                                     Spacer()
                                     Badge(text: state.selected.contains(item.id) ? "ON" : "OFF",
                                           color: state.selected.contains(item.id) ? Theme.ok : Theme.dim)
