@@ -16,7 +16,6 @@ struct GateView: View {
                     SectionTitle(text: "ACCESS KEY")
                     TextField("", text: $state.key, prompt: Text("Enter Access Key").foregroundStyle(Theme.dim))
                         .font(Theme.font(17, .medium))
-                        .tracked(1.5)
                         .textInputAutocapitalization(.characters)
                         .autocorrectionDisabled()
                         .foregroundStyle(Theme.text)
